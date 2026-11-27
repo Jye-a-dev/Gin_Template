@@ -1,0 +1,8 @@
+{
+  "recommendations": [
+    "golang.go",
+    "42Crunch.vscode-openapi",
+    "esbenp.prettier-vscode",
+    "humao.rest-client"
+  ]
+}

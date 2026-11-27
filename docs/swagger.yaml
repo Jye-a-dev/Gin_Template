@@ -1,0 +1,266 @@
+basePath: /api
+definitions:
+  dto.CreateExampleRequest:
+    properties:
+      description:
+        example: Build a production-ready REST API
+        maxLength: 500
+        type: string
+      title:
+        example: Learn Go Gin
+        maxLength: 120
+        minLength: 2
+        type: string
+    required:
+    - title
+    type: object
+  dto.ExampleResponse:
+    properties:
+      completed:
+        example: false
+        type: boolean
+      created_at:
+        example: "2026-01-01T00:00:00Z"
+        type: string
+      description:
+        example: Build a production-ready REST API
+        type: string
+      id:
+        example: "1"
+        type: string
+      title:
+        example: Learn Go Gin
+        type: string
+      updated_at:
+        example: "2026-01-01T00:00:00Z"
+        type: string
+    type: object
+  dto.UpdateExampleRequest:
+    properties:
+      completed:
+        example: true
+        type: boolean
+      description:
+        example: Updated description
+        maxLength: 500
+        type: string
+      title:
+        example: Updated Title
+        maxLength: 120
+        minLength: 2
+        type: string
+    type: object
+  health.StatusData:
+    properties:
+      environment:
+        example: development
+        type: string
+      status:
+        example: ok
+        type: string
+      timestamp:
+        example: "2026-01-01T00:00:00Z"
+        type: string
+      uptime:
+        example: 12.345s
+        type: string
+    type: object
+  utils.APIResponse:
+    properties:
+      data: {}
+      message:
+        example: Success
+        type: string
+      success:
+        example: true
+        type: boolean
+      timestamp:
+        example: "2026-01-01T00:00:00Z"
+        type: string
+    type: object
+  utils.ErrorResponse:
+    properties:
+      details: {}
+      message:
+        example: Validation failed
+        type: string
+      success:
+        example: false
+        type: boolean
+      timestamp:
+        example: "2026-01-01T00:00:00Z"
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Production-ready Go & Gin REST API template with Swagger UI.
+  title: Gin Template API
+  version: 1.0.0
+paths:
+  /examples:
+    get:
+      description: Retrieve all example resources
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.APIResponse'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/dto.ExampleResponse'
+                  type: array
+              type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: List examples
+      tags:
+      - Examples
+    post:
+      consumes:
+      - application/json
+      description: Create a new example resource
+      parameters:
+      - description: Create Example Payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateExampleRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ExampleResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Create example
+      tags:
+      - Examples
+  /examples/{id}:
+    delete:
+      description: Delete an example resource by ID
+      parameters:
+      - description: Example ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.APIResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Delete example
+      tags:
+      - Examples
+    get:
+      description: Retrieve a single example resource by its ID
+      parameters:
+      - description: Example ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ExampleResponse'
+              type: object
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Get example by ID
+      tags:
+      - Examples
+    patch:
+      consumes:
+      - application/json
+      description: Update an existing example resource by ID
+      parameters:
+      - description: Example ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Update Example Payload
+        in: body
+        name: payload
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UpdateExampleRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.ExampleResponse'
+              type: object
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/utils.ErrorResponse'
+      summary: Update example
+      tags:
+      - Examples
+  /health:
+    get:
+      description: Returns service health status, uptime, and environment
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            allOf:
+            - $ref: '#/definitions/utils.APIResponse'
+            - properties:
+                data:
+                  $ref: '#/definitions/health.StatusData'
+              type: object
+      summary: Health check
+      tags:
+      - Health
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
